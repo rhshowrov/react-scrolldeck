@@ -1,0 +1,14 @@
+node_modules/
+dist/
+artifacts/
+coverage/
+*.log
+.DS_Store
+playwright-report/
+test-results/
+.aws/
+.codex/
+.agents/
+.env
+.env.*
+!.env.example

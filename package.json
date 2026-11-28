@@ -1,0 +1,109 @@
+{
+  "name": "react-scrolldeck",
+  "version": "0.1.0",
+  "description": "React horizontal drag-to-scroll container with native touch scrolling, RTL support, keyboard navigation, and edge fades for tabs, filters, and cards.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@9.0.0",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "react",
+    "react-component",
+    "horizontal-scroll",
+    "drag-to-scroll",
+    "drag-scroll",
+    "touch-scroll",
+    "swipe",
+    "scroll-container",
+    "scrollable-tabs",
+    "filter-toolbar",
+    "tailwindcss",
+    "tailwindcss-v4",
+    "typescript",
+    "rtl",
+    "keyboard-navigation"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:packed": "node scripts/check-packed.mjs",
+    "test:browser": "pnpm example:check && playwright test",
+    "typecheck": "tsc --project tests/tsconfig.json",
+    "lint:package": "node scripts/lint-package.mjs",
+    "size:check": "node scripts/check-size.mjs",
+    "check": "pnpm build && pnpm test:run && pnpm typecheck && node scripts/check-package.mjs && pnpm lint:package && pnpm size:check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:ci": "pnpm format:check && pnpm check",
+    "example:prepare": "node scripts/prepare-example.mjs",
+    "example:check": "pnpm example:prepare && pnpm --dir examples/basic build",
+    "release:check": "node scripts/check-release.mjs && pnpm check:ci && pnpm test:packed && pnpm test:browser",
+    "prepack": "pnpm check",
+    "prepublishOnly": "pnpm release:check",
+    "dev": "pnpm example:prepare && pnpm --dir examples/basic dev"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "dependencies": {
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@playwright/test": "^1.65.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.2",
+    "esbuild": "^0.27.0",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.8.3",
+    "publint": "^0.3.25",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.3",
+    "vitest": "^4.1.7"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "author": "Rakibul Hasan Showrov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rhshowrov/react-scrolldeck.git"
+  },
+  "homepage": "https://github.com/rhshowrov/react-scrolldeck#readme",
+  "bugs": {
+    "url": "https://github.com/rhshowrov/react-scrolldeck/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
